@@ -100,3 +100,18 @@ top) and you add checklist items to an existing note:
 - Pass an `idempotency_key` to `create_note` when a retry is possible, so a repeat cannot create
   a duplicate.
 - Maximum 64 KB of Markdown per call.
+
+## Editing tables
+
+`read_note` shows a table as a Markdown table. Leave it alone unless the user asked to change it.
+
+- To change a row, `edit_note` with that row's line as `old_text` (it must be unique) and the
+  new row as `new_text`. To add a row, replace the last row with itself plus the new one.
+- Touching any part of a table rewrites the whole table from Markdown. It stays a table, but:
+  column widths set in the app reset, merged cells are split, a cell with several lines or a
+  list becomes one line, the first row becomes the header row, and an image in a cell becomes
+  `[image: url]` text. If the table has any of these, tell the user what would be lost and ask
+  before editing, or suggest they make the change in the app.
+- Rows written as plain paragraphs (`Lisbon | 3 nights | booked`) are not a table; they were
+  flattened by an older version. If the user asks, turn them back into a table with `edit_note`:
+  header row, a `| --- | --- |` separator line, then the other rows.
