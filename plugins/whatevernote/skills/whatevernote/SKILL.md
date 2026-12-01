@@ -47,8 +47,10 @@ to work around it.
    rewriting the whole note: `update_note` (pass the `revision` that `read_note` showed as
    `base_revision`). If a write is rejected because the note changed in the meantime, read it
    again and retry; never overwrite blindly.
-4. **Edits have no undo history.** The tool result echoes the text that was replaced or removed;
-   keep it in mind and mention it if the user may want it back. Leave everything you were not
+4. **Only the user can undo an edit.** Every `edit_note` and `update_note` is saved first, and the
+   user can undo it in the app under Settings -> Changes by connected apps; you cannot undo it
+   yourself. The tool result echoes the text that was replaced or removed; mention it if the
+   user may want it back. Leave everything you were not
    asked to change exactly as it is, and reproduce tables and images unchanged.
 5. **Deleting is a move to the trash.** Only delete a note the user clearly asked you to delete,
    and say that they can restore it in the app. You cannot delete permanently or restore.

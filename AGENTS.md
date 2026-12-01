@@ -33,7 +33,9 @@ Write (only with write access): `create_note`, `append_to_note`, `edit_note`, `u
   exact text replacement, and `update_note` to replace the whole body (pass the `revision` shown
   by `read_note` as `base_revision`; a note that changed in the meantime is rejected, so read it
   again). Blocks you leave unchanged, including tables and images, are never rewritten.
-- Edits have no undo history: the result echoes the text that was replaced or removed.
+- Every `edit_note` and `update_note` is saved first; the user can undo it in the app under
+  Settings -> Changes by connected apps. You cannot undo it yourself. The result also echoes the
+  text that was replaced or removed.
 - `star_note` stars or unstars. `delete_note` only moves a note to the trash; the user restores it
   in the app. There is no permanent delete and no restore tool.
 - Markdown: paragraphs, headings 1-3, bullet/numbered lists, task lists `- [ ]`, code blocks,
