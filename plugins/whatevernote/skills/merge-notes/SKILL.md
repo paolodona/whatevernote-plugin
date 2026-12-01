@@ -43,8 +43,8 @@ inside either note.
 
 - Never delete before the merge is written and verified.
 - Never delete the keeper. Never touch a third note.
-- Tables and images in either note: if they would be lost (a table cannot be added through
-  `append_to_note`), tell the user and leave that note out of the trash.
+- Tables can be appended as Markdown tables. Images cannot be added through `append_to_note`:
+  if an image would be lost, tell the user and leave that note out of the trash.
 - Do not invent a combined title; keep the keeper's title unless the user gives a new one. whatevernote
   has no tags, folders or templates, so do not mention any.
 

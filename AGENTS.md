@@ -37,8 +37,9 @@ Write (only with write access): `create_note`, `append_to_note`, `edit_note`, `u
 - `star_note` stars or unstars. `delete_note` only moves a note to the trash; the user restores it
   in the app. There is no permanent delete and no restore tool.
 - Markdown: paragraphs, headings 1-3, bullet/numbered lists, task lists `- [ ]`, code blocks,
-  bold/italic/code, links, rules. Tables, images, blockquotes and strikethrough are simplified (a
-  warning is returned). Max 64 KB per call.
+  bold/italic/code, links, rules, tables. Images, blockquotes and strikethrough are simplified (a
+  warning is returned). Use a table only for genuinely tabular data, not for layout. Max 64 KB
+  per call.
 - Ask one short question only when it is unclear which note to use or whether to create or append.
 - Quote note titles exactly. Never invent tags, dates, owners or deadlines.
 - If a write tool is missing, say so and give the user the text to paste.

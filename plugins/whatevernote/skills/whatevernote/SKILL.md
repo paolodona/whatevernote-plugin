@@ -88,9 +88,11 @@ top) and you add checklist items to an existing note:
 ## Writing notes (Markdown)
 
 - Supported: paragraphs, headings (levels 1-3), bullet and numbered lists, **task lists
-  (`- [ ] item`)**, code blocks, bold, italic, inline code, links, horizontal rules.
-- Tables, images, blockquotes and strikethrough are simplified; the tool returns warnings. Tell
-  the user if a warning matters.
+  (`- [ ] item`)**, code blocks, bold, italic, inline code, links, horizontal rules, tables.
+- Use a table only for genuinely tabular data (several rows sharing the same columns), never for
+  layout.
+- Images, blockquotes and strikethrough are simplified; the tool returns warnings. Tell the user
+  if a warning matters.
 - Keep notes flat and plain, in the user's preferred brevity and format. Put action items as `- [ ]` checkboxes inside the note.
 - whatevernote has **no tags, folders, templates, due dates or reminders**. Never invent them or
   promise them. If the user states a deadline or owner, keep it as ordinary text in the item
